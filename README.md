@@ -1,5 +1,7 @@
 # Arebica reader
 
+https://fahimf1.github.io/arebica_reader/explainer.html
+
 Reads a photo of printed **Arebica** (Bosnian in Arabic letters, reformed spelling, Sarajevo, about 1907 to 1914) and writes it in Latin letters. It runs in the browser and needs no internet once the page is open.
 
 - `docs/index.html`: the reader

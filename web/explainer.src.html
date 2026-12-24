@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Arebica reader, explained</title>
+<meta name="claude:search" content="An animated explainer of a program that reads old Bosnian print in Arabic letters (Arebica) and writes it in Latin letters. A viewer plays the film, tries the letter converter, compares four trained models in charts and reads the key code with plain notes. Orange, black and dark red, like a 1914 Sarajevo book cover.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Sch;src:url(data:font/woff2;base64,@@SCH@@) format("woff2")}
+@font-face{font-family:Gel;src:url(data:font/woff2;base64,@@G4@@) format("woff2");font-weight:400}
+@font-face{font-family:Gel;src:url(data:font/woff2;base64,@@G7@@) format("woff2");font-weight:700}
+@font-face{font-family:GelX;src:url(data:font/woff2;base64,@@X4@@) format("woff2");font-weight:400}
+@font-face{font-family:GelX;src:url(data:font/woff2;base64,@@X7@@) format("woff2");font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark(#dda257,#1d1712);--ink:light-dark(#211d1c,#f3dfc0);--panel:light-dark(#f7e9cf,#2b221a);--red:light-dark(#a8321a,#f08a63);--soft:light-dark(#6d5a45,#a58c6d);--line:light-dark(#211d1c,#8a6d49);--grid:light-dark(#d9c39d,#4a3b2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Gel,GelX,Georgia,serif;overflow-x:clip}
+main{max-width:1160px;margin:auto;padding:26px 16px 60px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px}h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:54px 0 8px}h3{font-size:19px;margin:0 0 6px}p{max-width:68ch;margin:0 0 14px}
+button{font:700 16px/1.2 Gel,GelX,Georgia,serif;min-height:44px;padding:10px 16px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#1d1712)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+canvas{display:block;width:100%;height:auto;border:2px solid var(--line);background:#dda257;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}#seek{flex:1 1 220px;height:44px;accent-color:var(--red)}
+#cap{min-height:3.2em;font-size:19px;margin-top:6px}
+.box{background:var(--panel);border:2px solid var(--line);padding:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
+.ar{font-family:Sch,serif;font-size:34px;line-height:1.5}
+input[type=text]{font:36px/1.5 Sch,serif;width:100%;padding:4px 12px;border:2px solid var(--line);background:transparent;color:inherit}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tiles span{border:2px solid var(--line);padding:4px 12px;text-align:center;min-width:56px}.tiles b{display:block;font-size:20px}
+.big{font-size:36px;font-weight:700;color:var(--red);line-height:1.2}
+.rows{display:grid;gap:12px;margin:14px 0}.rows>div{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 62px;gap:10px;align-items:center}
+.track{height:24px;border-bottom:1px solid var(--grid)}.track i{display:block;height:24px;background:var(--soft);border-radius:0 4px 4px 0;transition:width .5s}.best .track i{background:var(--red)}.best{font-weight:700}
+.note{font-size:15px}
+svg{display:block;width:100%;height:300px;overflow:visible}svg text{font-size:14px;fill:var(--ink)}
+#tip{min-height:1.6em;font-size:15px;margin:4px 0 0}
+pre{overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;background:light-dark(#211d1c,#120e0b);color:#f7e9cf;padding:14px;margin:8px 0}
+details{border-top:2px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;font-size:19px;min-height:32px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--grid);vertical-align:top}.scroll{overflow-x:auto}
+@media(max-width:560px){.rows>div{grid-template-columns:minmax(0,1fr) 62px}.rows .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>How the Arebica reader works</h1>
+<p>It takes a photo of old Bosnian printed in Arabic letters and writes it in Latin letters. It needs no internet. Press play, or jump to a step.</p>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Animated film in seven steps. The words under it say what each step shows."></canvas>
+<p id="cap" aria-live="off"></p>
+<div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film"></div>
+<div class="bar" id="steps"></div>
+
+<h2>Try the converter</h2>
+<p>This is the real code from step 4. It is a letter table and a word list, not AI. Tap a word, or type your own Arebica.</p>
+<div class="box"><div class="bar" id="ex"></div>
+<label for="w">Arebica word</label><input type="text" id="w" dir="rtl" lang="bs-Arab" value="قۉيى" spellcheck="false">
+<div class="tiles" id="tiles" dir="rtl"></div><p id="why"></p><div class="big" id="res" lang="bs"></div></div>
+
+<h2>Each round of teaching cut the mistakes</h2>
+<p>Four versions read the same 91 test lines. None of those lines was used for training. Invented lines gave the biggest drop, and real pages took it the rest of the way.</p>
+<div class="box"><div class="bar" id="k1"><button data-v="plain" aria-pressed="true">Plain Bosnian</button><button data-v="arab" aria-pressed="false">Arabic names and terms</button><button data-v="all" aria-pressed="false">Everything</button></div>
+<div class="bar" id="k2"><button data-v="l" aria-pressed="true">Letters wrong</button><button data-v="w" aria-pressed="false">Words wrong</button></div>
+<div class="rows" id="rows"></div><p class="note" id="rn"></p></div>
+
+<h2>How it learned</h2>
+<p>Each dot is the share of letters the model got wrong on its practice lines. The error jumps at the start of each round because harder lines were added.</p>
+<div class="box"><svg id="curve" role="img" aria-label="Practice error over three training rounds. It falls from 12 to 1.6 percent, then from 10 to 1.7, then from 6 to 0.8."></svg><p id="tip">Move across the chart to read a point.</p><p class="note">These are practice scores, so they flatter the model. The test scores above are the ones to quote.</p></div>
+
+<h2>The code, in seven files</h2>
+<p>Each file does one job. The first six teach the model. The seventh is what people use.</p>
+<div id="code"></div>
+
+<h2>If someone asks you</h2>
+<div class="two">
+<div class="box"><h3>The short version</h3><p>“A program finds each line on the page. A small AI model reads the Arabic letters. A letter table and a word list turn them into Latin letters. We taught the model with invented lines first, then with 636 real lines from Tarik and Jenji Misbah.”</p></div>
+<div class="box"><h3>Is this ChatGPT or Claude?</h3><p>No AI chatbot runs inside it. The model is 1 MB, built on the free Tesseract reader, and works offline. Claude, an AI, helped write the code and typed the reference text.</p></div>
+<div class="box"><h3>Does it translate?</h3><p>Not by itself. It changes the letters, so the result is still Bosnian. English needs a separate translator.</p></div>
+<div class="box"><h3>Can I trust the numbers?</h3><p>Not fully yet. The test answers were typed by an AI, and no expert has checked them. Also, 54 of the 91 test lines come from an issue the model saw other pages of. Before it had seen any of that issue, it got 3.5% of the plain Bosnian letters there wrong. It now gets 0.8% wrong. On 144 lines of Misbah from 1913, a journal it had never seen, it gets 2.3% of plain Bosnian letters wrong.</p></div>
+</div>
+</main>
+<script type="text/plain" id="lex">@@LEX@@</script>
+<script>
+{
+@@TRANS@@
+const $=i=>document.getElementById(i);loadWords($('lex').textContent);
+const CV=$('c'),X=CV.getContext('2d'),INK='#211d1c',BG='#dda257',PAN='#f7e9cf',RED='#a8321a',SOFT='#8b7354',GRN='#24503f';
+const F=(s,b)=>`${b?700:400} ${s}px Gel,GelX,Georgia,serif`,A=s=>`${s}px Sch,serif`;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)},at=(t,a,d=.6)=>ez((t-a)/d);
+function T(s,x,y,f,c=INK,al='left',rtl){X.font=f;X.fillStyle=c;X.textAlign=al;X.direction=rtl?'rtl':'ltr';X.textBaseline='alphabetic';X.fillText(s,x,y)}
+function R(x,y,w,h,f,s,lw=4){if(f){X.fillStyle=f;X.fillRect(x,y,w,h)}if(s){X.strokeStyle=s;X.lineWidth=lw;X.strokeRect(x,y,w,h)}}
+const al=(a,f)=>{X.save();X.globalAlpha*=cl(a);f();X.restore()};
+const LN=['اۉوۉ يە مالى پريميەر پيسما','قۉييم سە نەقادا پيساۉ ناش يەزيق.','سواقۉ سلۉوۉ ايما سوۉى غلاس.','پا سە تەقست لاقۉ چيتا.','ديەڄا سۆ غا اۆچيلا اۆ شقۉلى،','آ داناس غا چيتا اى راچۆنار.','پرۉباى اى تى سا سوۉيۉم سليقۉم.','سليقاى بليزۆ اى پۉلاقۉ.'];
+let INKROW=null;
+function inkRows(){if(INKROW)return INKROW;const o=document.createElement('canvas');o.width=700;o.height=760;const x=o.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,700,760);x.fillStyle='#000';x.font=A(54);x.direction='rtl';x.textAlign='right';LN.forEach((l,i)=>x.fillText(l,670,72+90*i));
+ const d=x.getImageData(0,0,700,760).data,r=[];for(let y=0;y<760;y++){let n=0;for(let k=0;k<700;k++)if(d[(y*700+k)*4]<128)n++;r.push(n)}return INKROW=r}
+const S=[
+['The problem',10,'Old Sarajevo prints wrote Bosnian in Arabic letters. A general Arabic reader gets about 30 of every 100 letters wrong.',t=>{
+  T('Same word, two alphabets',960,190,F(64,1),INK,'center');
+  al(at(t,.6),()=>{R(330,290,560,330,PAN,INK);T('بۆدە',610,490,A(170),INK,'center',1);T('Arebica',610,585,F(40),SOFT,'center')});
+  al(at(t,1.8),()=>{T('=',960,490,F(110,1),RED,'center')});
+  al(at(t,2.4),()=>{R(1030,290,560,330,PAN,INK);T('bude',1310,490,F(130,1),INK,'center');T('Latin letters',1310,585,F(40),SOFT,'center')});
+  al(at(t,5),()=>{const n=Math.round(30*at(t,5.4,2));for(let i=0;i<100;i++)R(410+i*11,700,8,70,i<n?RED:INK);T('30 of 100 letters wrong with a general Arabic reader',960,845,F(44),INK,'center')});
+}],
+['Find the lines',12,'First it finds the lines. Rows full of ink are text, and nearly empty rows are gaps, so it cuts one strip for each line.',t=>{
+  const r=inkRows(),X0=1080,Y0=110,sc=at(t,1.2,3.6),n=Math.floor(760*sc);R(X0,Y0,700,760,PAN,INK);
+  LN.forEach((l,i)=>T(l,X0+670,Y0+72+90*i,A(54),INK,'right',1));
+  X.fillStyle=RED;for(let y=0;y<n;y+=2)X.fillRect(X0-20-r[y]*1.55,Y0+y,r[y]*1.55,1.6);
+  if(t>1.2&&sc<1)R(X0-10,Y0+n-3,720,6,RED);
+  al(at(t,.5),()=>{T('Ink in each row',150,190,F(48,1),INK);T('Long bar: a line of text',150,260,F(40),INK);T('Short bar: a gap',150,315,F(40),INK)});
+  LN.forEach((l,i)=>al(at(t,6+i*.35,.4),()=>R(X0+14,Y0+10+90*i,672,84,null,RED,6)));
+  al(at(t,9),()=>{T('8 lines found',150,480,F(64,1),RED)});
+}],
+['Read the letters',13,'A small AI model slides along each line in thin strips. In each strip it guesses which letter it sees.',t=>{
+  const w='مالى پريميەر پيسما',lat=['m','a','l','i','','p','r','i','m','j','e','r','','p','i','s','m','a'],c=[...w],size=150;X.font=A(size);X.direction='rtl';const full=X.measureText(w).width,x1=960+full/2;
+  R(200,150,1520,260,PAN,INK);T(w,x1,320,A(size),INK,'right',1);
+  const p=cl((t-1.2)/9)*c.length,i=Math.min(c.length-1,Math.floor(p));X.font=A(size);X.direction='rtl';
+  const pos=k=>x1-X.measureText(w.slice(0,k)).width,a=pos(i),b=pos(i+1),q=at(p-i,0,1);
+  if(t>1&&p<c.length){const x=a+(b-a)*q;R(x-62,165,96,230,'rgba(168,50,26,.18)',RED,6)}
+  const LOOK={'م':['ف','ە'],'ا':['ل','د'],'ل':['ا','ڵ'],'ى':['ۉ','ي'],'پ':['ب','ي'],'ر':['ز','و'],'ي':['پ','ب'],'ە':['د','م'],'س':['ش','ي']}[c[i]];
+  if(LOOK&&p<c.length&&t>1){T('Its best guesses here',300,520,F(40,1),INK);[[c[i],.9],[LOOK[0],.26],[LOOK[1],.12]].forEach(([g,v],k)=>{T(g,370,610+k*88,A(72),INK,'center',1);R(440,572+k*88,520*v*cl((p-i)*3),42,k?SOFT:RED)})}
+  al(at(t,1.4),()=>{T('Read so far',1100,520,F(40,1),INK);T(w.slice(0,Math.min(c.length,Math.floor(p+.3))),1640,640,A(96),RED,'right',1)});
+  T('Simplified for this film',300,865,F(32),INK);
+}],
+['Switch the alphabet',13,'Next, a letter table turns each letter into Latin. One shape can be i or j, so a list of 48,543 Bosnian words picks the real word.',t=>{
+  const K=[['ق','k'],['ۉ','o'],['ي','i or j'],['ى','i or j']];K.forEach(([g,l],i)=>{const x=1420-i*310;al(at(t,.4+i*.5),()=>{R(x-120,130,240,190,PAN,INK);T(g,x,255,A(120),INK,'center',1)});al(at(t,2+i*.5),()=>{T('↓',x,385,F(56,1),RED,'center');T(l,x,460,F(58,1),l.length>1?RED:INK,'center')})});
+  al(at(t,1),()=>T('Read right to left',960,85,F(36),INK,'center'));
+  ['koii','koij','koji','kojj'].forEach((w,i)=>{const x=300+i*340,ok=w==='koji',d=at(t,8.2);al(at(t,5+i*.4)*(ok?1:1-.65*d),()=>{R(x,560,300,130,ok&&d>.5?RED:PAN,INK);T(w,x+150,645,F(68,1),ok&&d>.5?'#fff':INK,'center');if(!ok&&d>0)R(x+40,622,220*d,7,INK)})});
+  al(at(t,8.6),()=>T('Only “koji” (“which”) is in the word list',960,800,F(52,1),INK,'center'));
+}],
+['Teach the model',17,'To teach it, we show a line, let it guess, then show the right answer. Each round it changes itself a little and gets better.',t=>{
+  const G=[['General Arabic reader','še snst straadža ave veldžne',29.8],['+ invented practice lines','šesnest staaca ove velićne',11.8],['+ 196 real lines','šesnest stanica ove velične',5.2],['+ 440 more real lines','šesnest stranica ove veličine',2.2]],ans=G[3][1].split(' ');
+  T('One real line, read by each version',130,130,F(52,1),INK);T('Letters wrong, all 91 test lines',1330,130,F(36,1),INK);
+  G.forEach(([n,s,e],i)=>{const y=185+i*165,a=at(t,.8+i*3.2);al(a,()=>{R(130,y,1130,140,PAN,INK);T(n,160,y+46,F(34),SOFT);let x=160;s.split(' ').forEach(w=>{X.font=F(56,1);const ww=X.measureText(w+' ').width;T(w,x,y+112,F(56,1),ans.includes(w)?INK:RED);x+=ww});
+    R(1330,y+40,330*e/29.8*at(t,1.2+i*3.2,1),64,i===3?RED:INK);T(e.toFixed(1)+'%',1350+330*e/29.8*at(t,1.2+i*3.2,1),y+90,F(48,1),INK)})});
+  al(at(t,14),()=>T('“Sixteen pages of this size.” Wrong words are in red.',130,885,F(36),INK));
+}],
+['Mark the exam',12,'Then an exam on lines it never trained on. Plain Bosnian is nearly right. Arabic names are harder, so we count them separately.',t=>{
+  [['Plain Bosnian words',94,'496 words tested',230,.5],['Arabic names and terms',63,'67 words tested',1090,4]].forEach(([n,v,s,x,d])=>al(at(t,d),()=>{T(n,x,140,F(48,1),INK);const k=Math.floor(100*at(t,d+.4,2.4));for(let i=0;i<k;i++)R(x+(i%20)*30,185+Math.floor(i/20)*62,22,48,i<v?INK:null,i<v?null:RED,4);
+    T(v+' of 100',x,615,F(110,1),RED);T('words fully right',x,680,F(46),INK);T(s,x,740,F(36),INK)}));
+  al(at(t,7.5),()=>T('Both numbers are always shown together',960,855,F(44,1),INK,'center'));
+}],
+['What is left',10,'No expert has checked the answers yet. That comes next, along with prints from other publishers that it has never seen.',t=>{
+  T('Before anyone relies on it',960,190,F(64,1),INK,'center');
+  [['An expert checks the test lines','not done yet'],['Try prints from other publishers','not done yet'],['Ask the library before sharing its scans','not done yet']].forEach(([a,b],i)=>al(at(t,.8+i*1.3),()=>{const y=290+i*180;R(330,y,1260,140,PAN,INK);R(370,y+40,60,60,null,RED,7);T(a,480,y+72,F(50,1),INK);T(b,480,y+118,F(34),SOFT)}));
+}]];
+let q=0;const ST=S.map(s=>{const a=q;q+=s[1];return a}),DUR=q;
+function draw(t){t=cl(t,0,DUR-.001);let i=S.length-1;while(ST[i]>t)i--;const u=t-ST[i],[n,d,c,f]=S[i];
+  X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;R(0,0,1920,1080,BG);al(Math.min(at(u,0,.4),i===S.length-1?1:1-at(u,d-.4,.4)),()=>f(u));
+  R(0,920,1920,160,INK);T(`${i+1}. ${n}`,60,1012,F(40,1),'#f0b66b');X.font=F(36);const W=c.split(' '),L=[''];W.forEach(w=>{const z=L.at(-1)+(L.at(-1)?' ':'')+w;X.measureText(z).width>1260?L.push(w):L[L.length-1]=z});L.forEach((l,k)=>T(l,600,(L.length>1?990:1012)+k*48,F(36),PAN));
+  return i}
+let t0=4,playing=false,last=0,shown=-1;
+const btn=$('steps');S.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${i+1}. ${n}`;b.onclick=()=>{t0=ST[i]+.01;go(true)};btn.append(b)});
+function paint(){const i=draw(t0);$('seek').value=Math.round(1000*t0/DUR);$('seek').setAttribute('aria-valuetext','Step '+(i+1)+': '+S[i][0]);if(i!==shown){shown=i;$('cap').textContent=S[i][2];[...btn.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}}
+function go(on){playing=on;$('play').textContent=on?'Pause':'Play';if(on){last=performance.now();requestAnimationFrame(tick)}else paint()}
+let raf=0;function tick(n){if(!playing)return;const dt=Math.min(.1,(n-last)/1000);if(dt>0){t0+=dt;last=n}if(t0>=DUR){t0=DUR-.01;go(false);return}paint();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(!playing&&(t0>=DUR-.05||t0===4))t0=0;go(!playing)};CV.onclick=()=>$('play').click();$('seek').oninput=e=>{t0=e.target.value/1000*DUR;if(!playing)paint();last=performance.now()};
+window.FILM={draw,DUR};
+document.fonts.load(A(54),'ا').then(()=>Promise.all([document.fonts.load(F(40)),document.fonts.load(F(40,1)),document.fonts.load(F(40),'č'),document.fonts.load(F(40,1),'č')])).catch(()=>{}).then(()=>{INKROW=null;shown=-1;paint();window.READY=1});
+
+// converter
+const EX=['قۉيى','بۆدە','ناشيم','يەزيق','طريق','براࢊا','ڵۆدى'];EX.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='ar';b.lang='bs-Arab';b.textContent=w;b.onclick=()=>{$('w').value=w;conv()};$('ex').append(b)});
+function conv(){const w=($('w').value.trim().split(/\s+/)[0]||'').slice(0,24),o=$('tiles');o.replaceChildren();if(!w){$('res').textContent='';$('why').textContent='Type a word.';return}
+  const r=tokens(w).find(k=>k.word);if(!r){$('res').textContent='';$('why').textContent='Those are not Arebica letters.';return}
+  const N={E:'e',H:'h or e',Y:'i or j',I:'i or j'},cs=[...w.normalize('NFC')].filter(c=>c in MAP);cs.forEach((c,i)=>{const s=document.createElement('span'),b=document.createElement('b');s.className='ar';s.textContent=c;let m=MAP[c]||'';b.textContent=N[m]||m||'silent';b.dir='ltr';if(i===0&&c==='ا'&&'ۆۉ'.includes(cs[1]||' '))b.textContent='silent';b.style.font='700 18px Gel,GelX,Georgia,serif';s.append(b);o.append(s)});
+  const st=STEMS.find(([a])=>w.startsWith(a)),ca=[...new Set(candidates(skeleton(w)))],hit=ca.filter(c=>RANK.has(c));
+  $('why').textContent=st?'This is a common Arabic word, printed without its short vowels, so a small table supplies the Bosnian spelling.':hit.length?(ca.length===1?'Only one spelling is possible, and it is in the word list.':`${ca.length} spellings are possible: ${ca.slice(0,8).join(', ')}${ca.length>8?' and more':''}. ${hit.length===1?'One is':hit.length+' are'} in the word list${hit.length>1?', and the most common wins':''}.`):'No spelling is in the word list, so it guesses from the neighbouring letters. The reader marks such words in red.';
+  $('res').textContent=r.t}
+$('w').oninput=conv;conv();
+
+// scores
+const M=@@SCORES@@,NM=['General Arabic reader','Invented lines only','+ 196 real lines','+ 440 more real lines'];let v1='plain',v2='l';
+function bars(){const d=M.map(m=>m[v1][v2]),mx=80;const h=v2==='l'?31:80;$('rows').replaceChildren(...d.map((v,i)=>{const r=document.createElement('div');if(i===3)r.className='best';const a=document.createElement('span'),t=document.createElement('div'),b=document.createElement('i'),c=document.createElement('span');a.textContent=NM[i];t.className='track';b.style.width=100*v/h+'%';t.append(b);c.textContent=v.toFixed(1)+'%';r.append(a,t,c);r.title=NM[i]+': '+v.toFixed(1)+'%';return r}));
+  $('rn').textContent={plain:'496 words that are ordinary Bosnian.',arab:'67 words that are Arabic names, titles or terms, such as Seid, tarik and mekteb. A small count, so treat it as rough.',all:'All 563 words.'}[v1]+' Shorter bars are better.'}
+for(const[id,set]of[['k1',v=>v1=v],['k2',v=>v2=v]])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));bars()};bars();
+
+// curve
+const C=@@CURVE@@,LB=['Invented lines','+ 196 real lines','+ 440 more'],sv=$('curve');let pts=[];
+const el=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+function curve(){const W=sv.clientWidth,H=300,L=40,gap=16,tot=C.reduce((s,r)=>s+r.at(-1)[0],0),k=(W-L-8-gap*2)/tot,y=v=>H-28-v/13*(H-60);sv.replaceChildren();pts=[];[0,5,10].forEach(v=>{sv.append(el('line',{x1:L,x2:W,y1:y(v),y2:y(v),stroke:'var(--grid)'}),el('text',{x:0,y:y(v)+5},v+'%'))});let x0=L;
+  C.forEach((r,i)=>{const p=r.map(([a,b])=>[x0+a*k,y(b),a,b,i]);pts.push(...p);sv.append(el('polyline',{points:p.map(q=>q[0]+','+q[1]).join(' '),fill:'none',stroke:'var(--red)','stroke-width':2.5}));const words=(W<560?['Invented','+196 real','+440 real']:LB)[i];sv.append(el('text',{x:x0+4,y:16,'font-weight':700},words),el('text',{x:p.at(-1)[0],y:p.at(-1)[1]-20,'text-anchor':'end'},p.at(-1)[3].toFixed(1)+'%'));x0+=r.at(-1)[0]*k+gap;if(i<2)sv.append(el('line',{x1:x0-gap/2,x2:x0-gap/2,y1:4,y2:H-28,stroke:'var(--grid)','stroke-dasharray':'4 4'}))});
+  sv.append(el('text',{x:L,y:H-4},'Practice steps →'),el('circle',{id:'dot',r:6,fill:'var(--red)',stroke:'var(--panel)','stroke-width':2,cx:0,cy:0,opacity:0}))}
+const ro=new ResizeObserver(curve);ro.observe(sv);
+sv.onpointermove=e=>{const x=e.clientX-sv.getBoundingClientRect().left,p=pts.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a);$('dot').setAttribute('opacity',1);$('dot').setAttribute('cx',p[0]);$('dot').setAttribute('cy',p[1]);$('tip').textContent=`Round ${p[4]+1}, step ${p[2].toLocaleString('en-US')}: ${p[3].toFixed(1)}% of practice letters wrong.`};
+
+// code
+const CODE=[
+['1. letters.py: the alphabet','A table with one Arebica letter for each Bosnian sound. The teaching code uses it to turn Bosnian words into Arebica.',`LATIN_TO_AREBICA = {'a':'ا', 'b':'ب', 'c':'ڄ', 'č':'چ', ...}
+to_arebica('bude')      # gives بۆدە`],
+['2. synth.py: invented practice','It picks real Bosnian words, draws them with a font, then spoils the picture: tilt, blur, blots and stains, like old print. The answers are known, so the lines are free practice.',`text = make_text(rnd)               # random Bosnian words, in Arebica
+im   = draw(text, font, rnd, noise)  # drawn, then blurred and stained`],
+['3. lines.py: find the lines','It counts dark dots in every row. The counts rise and fall like waves, and each wave top is one line of print.',`rows    = ink_map(im).sum(1)         # ink in each row
+tops, _ = find_peaks(smooth, ...)    # wave tops = lines of text`],
+['4. real.py: real pages','It cuts lines from real scans and pairs each with its typed text. Each line is shown 11 to 20 times with small changes, so the model learns the letter shapes and not one exact picture.',`for _ in range(20 if len(t) < 16 else 11):
+    save(folder, n, vary(im, a, b, step, rnd, noise), ...)`],
+['5. train.sh: the teaching','It runs Tesseract’s own trainer: guess, compare, adjust, thousands of times. At the end it removes the Arabic dictionaries, which pulled Bosnian words towards Arabic ones.',`lstmtraining --continue_from start.lstm --learning_rate 0.0005 ...`],
+['6. score.py: the exam','It counts the fewest letter fixes needed to turn the reading into the right answer. Arabic words are counted separately, and both scores are always printed.',`for op, i, j in Levenshtein.editops(right, got):
+    n[kinds[w]][1] += 1              # one wrong letter`],
+['7. translit.js: Arebica to Latin','It works inside the web page. It lists every possible spelling and keeps the most common real word.',`const hit = candidates(s).filter(c => RANK.has(c))
+                         .sort((a,b) => RANK.get(a) - RANK.get(b));`]];
+CODE.forEach(([h,p,c],i)=>{const d=document.createElement('details'),s=document.createElement('summary'),a=document.createElement('p'),z=document.createElement('pre');d.open=i<2;s.textContent=h;a.textContent=p;z.textContent=c;z.tabIndex=0;d.append(s,a,z);$('code').append(d)});
+}
+</script></body></html>

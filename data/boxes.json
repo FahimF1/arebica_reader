@@ -1,0 +1,398 @@
+{
+ "t1r": {
+  "page": "tarik-y2n1-p1",
+  "box": [
+   835,
+   1010,
+   1400,
+   2100
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t1l": {
+  "page": "tarik-y2n1-p1",
+  "box": [
+   200,
+   1010,
+   775,
+   2100
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t2r": {
+  "page": "tarik-y2n1-p2",
+  "box": [
+   845,
+   318,
+   1418,
+   2100
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t2l": {
+  "page": "tarik-y2n1-p2",
+  "box": [
+   212,
+   318,
+   785,
+   2100
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t3r": {
+  "page": "tarik-y2n1-p3",
+  "box": [
+   840,
+   290,
+   1412,
+   2070
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t3l": {
+  "page": "tarik-y2n1-p3",
+  "box": [
+   195,
+   290,
+   785,
+   2070
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t5r": {
+  "page": "tarik-y2n1-p5",
+  "box": [
+   835,
+   325,
+   1405,
+   2110
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "t5l": {
+  "page": "tarik-y2n1-p5",
+  "box": [
+   190,
+   325,
+   775,
+   2110
+  ],
+  "use": "tune",
+  "silent_alif": true
+ },
+ "t8r": {
+  "page": "tarik-y2n1-p8",
+  "box": [
+   840,
+   300,
+   1415,
+   2090
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "mr": {
+  "page": "jenji-misbah-y3n2-p2",
+  "box": [
+   1062,
+   200,
+   1535,
+   496
+  ],
+  "use": "train",
+  "silent_alif": false
+ },
+ "ml": {
+  "page": "jenji-misbah-y3n2-p2",
+  "box": [
+   143,
+   200,
+   603,
+   890
+  ],
+  "use": "train",
+  "silent_alif": false
+ },
+ "uz": {
+  "page": "jenji-misbah-y3n2-p2",
+  "box": [
+   592,
+   1768,
+   1045,
+   2125
+  ],
+  "use": "test",
+  "silent_alif": false
+ },
+ "a5r": {
+  "page": "tarik-y1n1-p5",
+  "box": [
+   822,
+   405,
+   1395,
+   2110
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "a5l": {
+  "page": "tarik-y1n1-p5",
+  "box": [
+   190,
+   405,
+   765,
+   2110
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "a2r": {
+  "page": "tarik-y1n1-p2",
+  "box": [
+   828,
+   530,
+   1405,
+   2140
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a2l": {
+  "page": "tarik-y1n1-p2",
+  "box": [
+   185,
+   440,
+   770,
+   2140
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a3r": {
+  "page": "tarik-y1n1-p3",
+  "box": [
+   800,
+   410,
+   1385,
+   2120
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a3l": {
+  "page": "tarik-y1n1-p3",
+  "box": [
+   170,
+   410,
+   745,
+   2120
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a4r": {
+  "page": "tarik-y1n1-p4",
+  "box": [
+   880,
+   410,
+   1455,
+   2110
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a4l": {
+  "page": "tarik-y1n1-p4",
+  "box": [
+   250,
+   410,
+   825,
+   2110
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a7r": {
+  "page": "tarik-y1n1-p7",
+  "box": [
+   820,
+   1070,
+   1400,
+   2095
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a7l": {
+  "page": "tarik-y1n1-p7",
+  "box": [
+   185,
+   385,
+   765,
+   2085
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a8r": {
+  "page": "tarik-y1n1-p8",
+  "box": [
+   825,
+   320,
+   1400,
+   1935
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a8l": {
+  "page": "tarik-y1n1-p8",
+  "box": [
+   195,
+   590,
+   760,
+   2025
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a9r": {
+  "page": "tarik-y1n1-p9",
+  "box": [
+   830,
+   360,
+   1400,
+   2060
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a9l": {
+  "page": "tarik-y1n1-p9",
+  "box": [
+   200,
+   360,
+   780,
+   2060
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a12r": {
+  "page": "tarik-y1n1-p12",
+  "box": [
+   810,
+   1262,
+   1390,
+   2065
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "a12l": {
+  "page": "tarik-y1n1-p12",
+  "box": [
+   155,
+   930,
+   755,
+   1600
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "b9r": {
+  "page": "tarik-y2n1-p9",
+  "box": [
+   838,
+   392,
+   1410,
+   2155
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "b9l": {
+  "page": "tarik-y2n1-p9",
+  "box": [
+   205,
+   392,
+   780,
+   2155
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "b10r": {
+  "page": "tarik-y2n1-p10",
+  "box": [
+   828,
+   400,
+   1400,
+   2165
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "b10l": {
+  "page": "tarik-y2n1-p10",
+  "box": [
+   195,
+   395,
+   785,
+   2065
+  ],
+  "use": "train",
+  "silent_alif": true
+ },
+ "p2r": {
+  "page": "misbah-1913-n1-p2",
+  "box": [
+   983,
+   562,
+   1362,
+   2290
+  ],
+  "use": "test",
+  "silent_alif": false
+ },
+ "p2m": {
+  "page": "misbah-1913-n1-p2",
+  "box": [
+   601,
+   562,
+   975,
+   1700
+  ],
+  "use": "test",
+  "silent_alif": false
+ },
+ "p9m": {
+  "page": "misbah-1913-n3-p1",
+  "box": [
+   660,
+   1070,
+   966,
+   1672
+  ],
+  "use": "test",
+  "silent_alif": false
+ },
+ "p9l": {
+  "page": "misbah-1913-n3-p1",
+  "box": [
+   338,
+   1068,
+   648,
+   1672
+  ],
+  "use": "test",
+  "silent_alif": false
+ }
+}

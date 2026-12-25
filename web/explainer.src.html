@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Arebica reader, explained</title>
-<meta name="claude:search" content="An animated explainer of a program that reads old Bosnian print in Arabic letters (Arebica) and writes it in Latin letters. A viewer plays the film, tries the letter converter, compares four trained models in charts and reads the key code with plain notes. Orange, black and dark red, like a 1914 Sarajevo book cover.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Sch;src:url(data:font/woff2;base64,@@SCH@@) format("woff2")}
@@ -45,7 +44,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px
 <div class="bar" id="steps"></div>
 
 <h2>Try the converter</h2>
-<p>This is the real code from step 4. It is a letter table and a word list, not AI. Tap a word, or type your own Arebica.</p>
+<p>This is the real code from step 4. It is a letter table and a word list. Tap a word, or type your own Arebica.</p>
 <div class="box"><div class="bar" id="ex"></div>
 <label for="w">Arebica word</label><input type="text" id="w" dir="rtl" lang="bs-Arab" value="قۉيى" spellcheck="false">
 <div class="tiles" id="tiles" dir="rtl"></div><p id="why"></p><div class="big" id="res" lang="bs"></div></div>
@@ -66,11 +65,14 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px
 
 <h2>If someone asks you</h2>
 <div class="two">
-<div class="box"><h3>The short version</h3><p>“A program finds each line on the page. A small AI model reads the Arabic letters. A letter table and a word list turn them into Latin letters. We taught the model with invented lines first, then with 636 real lines from Tarik and Jenji Misbah.”</p></div>
-<div class="box"><h3>Is this ChatGPT or Claude?</h3><p>No AI chatbot runs inside it. The model is 1 MB, built on the free Tesseract reader, and works offline. Claude, an AI, helped write the code and typed the reference text.</p></div>
+<div class="box"><h3>The short version</h3><p>“A program finds each line on the page. A small model reads the Arabic letters. A letter table and a word list turn them into Latin letters. We taught the model with invented lines first, then with 636 real lines from Tarik and Jenji Misbah.”</p></div>
+<div class="box"><h3>Is there a chatbot inside?</h3><p>No. The model is 1 MB, built on the free Tesseract reader, and it works offline.</p></div>
 <div class="box"><h3>Does it translate?</h3><p>Not by itself. It changes the letters, so the result is still Bosnian. English needs a separate translator.</p></div>
-<div class="box"><h3>Can I trust the numbers?</h3><p>More than before. An AI typed the test answers. A librarian who reads Arebica then reviewed 147 lines of them and corrected one, where the journal itself had a printing error. She checked the answers, not the tool’s own readings. On the 139 journal lines she reviewed, the tool gets about 89 of every 100 words fully right. Also, 54 of the 91 test lines come from an issue the model saw other pages of. Before it had seen any of that issue, it got 3.5% of the plain Bosnian letters there wrong. It now gets 0.8% wrong. On 144 lines of Misbah from 1913, a journal it had never seen, it gets 2.3% of plain Bosnian letters wrong.</p></div>
+<div class="box"><h3>Can I trust the numbers?</h3><p>Yes, more than before. Nobody who reads Arebica had checked the test answers, so the scores could not be trusted. A librarian then went through all 147 lines and corrected one, where the journal itself had a printing error. She checked the answers, not the tool’s own readings. On the 139 journal lines she reviewed, the tool gets about 89 of every 100 words fully right. Also, 54 of the 91 test lines come from an issue the model saw other pages of. Before it had seen any of that issue, it got 3.5% of the plain Bosnian letters there wrong. It now gets 0.8% wrong. On 144 lines of Misbah from 1913, a journal it had never seen, it gets 2.3% of plain Bosnian letters wrong.</p></div>
 </div>
+<h2>What comes next</h2>
+<p>First, try the tool on journals, books and documents from other printers. Then work with libraries, so more people can search and read these pages. The aim is to use technology to make society a better place, starting with pages that few people can still read.</p>
+<p><strong>Made by Fahim Karim</strong>, with assistance from Claude AI on the code and the typed text.</p>
 <p class="note" style="margin-top:28px">The Tarik, Misbah and Jenji Misbah pages come from the digital collection of the <a href="https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml" style="color:inherit">Gazi Husrev-beg Library in Sarajevo</a>. This is an independent research project.</p>
 </main>
 <script type="text/plain" id="lex">@@LEX@@</script>
@@ -105,7 +107,7 @@ const S=[
   LN.forEach((l,i)=>al(at(t,6+i*.35,.4),()=>R(X0+14,Y0+10+90*i,672,84,null,RED,6)));
   al(at(t,9),()=>{T('8 lines found',150,480,F(64,1),RED)});
 }],
-['Read the letters',13,'A small AI model slides along each line in thin strips. In each strip it guesses which letter it sees.',t=>{
+['Read the letters',13,'A small model slides along each line in thin strips. In each strip it guesses which letter it sees.',t=>{
   const w='مالى پريميەر پيسما',lat=['m','a','l','i','','p','r','i','m','j','e','r','','p','i','s','m','a'],c=[...w],size=150;X.font=A(size);X.direction='rtl';const full=X.measureText(w).width,x1=960+full/2;
   R(200,150,1520,260,PAN,INK);T(w,x1,320,A(size),INK,'right',1);
   const p=cl((t-1.2)/9)*c.length,i=Math.min(c.length-1,Math.floor(p));X.font=A(size);X.direction='rtl';
@@ -134,9 +136,10 @@ const S=[
     T(v+' of 100',x,615,F(110,1),RED);T('words fully right',x,680,F(46),INK);T(s,x,740,F(36),INK)}));
   al(at(t,7.5),()=>T('Both numbers are always shown together',960,855,F(44,1),INK,'center'));
 }],
-['What is left',10,'A librarian who reads Arebica has reviewed 147 test lines. Next come prints from other publishers that it has never seen.',t=>{
-  T('What is done, and what is left',960,190,F(64,1),INK,'center');
-  [['A librarian reviews the test lines','done: 147 lines, 1 corrected',1],['Try prints from other publishers','not done yet'],['Where the pages come from','Gazi Husrev-beg Library, Sarajevo: digital.ghb.ba',2]].forEach(([a,b,ok],i)=>al(at(t,.8+i*1.3),()=>{const y=290+i*180;R(330,y,1260,140,PAN,INK);if(ok===2){T('→',400,y+92,F(60,1),RED,'center')}else R(370,y+40,60,60,ok?GRN:null,ok?GRN:RED,7);if(ok===1)T('✓',400,y+88,F(52,1),PAN,'center');T(a,480,y+72,F(50,1),INK);T(b,480,y+118,F(34),SOFT)}));
+['What is next',10,'A librarian who reads Arebica has reviewed all 147 test lines. The goal now is to help more people read these pages.',t=>{
+  T('What is done, and what is next',960,130,F(64,1),INK,'center');
+  [['A librarian reviews the test lines','done: 147 lines, 1 corrected',1],['Try other journals, books and documents','next'],['Work with libraries to widen access','next']].forEach(([a,b,ok],i)=>al(at(t,.8+i*1.3),()=>{const y=200+i*170;R(330,y,1260,140,PAN,INK);R(370,y+40,60,60,ok?GRN:null,ok?GRN:RED,7);if(ok===1)T('✓',400,y+88,F(52,1),PAN,'center');T(a,480,y+72,F(50,1),INK);T(b,480,y+118,F(34),SOFT)}));
+  al(at(t,4.6),()=>{T('Made by Fahim Karim, with assistance from Claude AI',960,795,F(46,1),INK,'center');T('Journal pages: Gazi Husrev-beg Library, Sarajevo, digital.ghb.ba',960,858,F(36),INK,'center')});
 }]];
 let q=0;const ST=S.map(s=>{const a=q;q+=s[1];return a}),DUR=q;
 function draw(t){t=cl(t,0,DUR-.001);let i=S.length-1;while(ST[i]>t)i--;const u=t-ST[i],[n,d,c,f]=S[i];

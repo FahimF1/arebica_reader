@@ -1,15 +1,21 @@
 # Arebica reader
 
+**[Try the reader](https://fahimf1.github.io/arebica_reader/)** · **[See how it works](https://fahimf1.github.io/arebica_reader/explainer.html)**
+
 Reads a photo of printed **Arebica** (Bosnian in Arabic letters, reformed spelling, Sarajevo, about 1907 to 1914) and writes it in Latin letters. It runs in the browser and needs no internet once the page is open.
 
 - `docs/index.html`: the reader
 - `docs/explainer.html`: an animated explanation, with charts and the code explained
 
-**Status: early test build. No expert has checked the test answers yet.** Please don't quote a reading without checking it.
+**Status: early test build.** A librarian who reads Arebica has reviewed 147 of the test answers. Please don't quote a reading without checking it.
+
+## Source of the journals
+
+The *Tarik*, *Misbah* and *Jenji Misbah* pages come from the digital collection of the **Gazi Husrev-beg Library in Sarajevo** (Gazi Husrev-begova biblioteka u Sarajevu), [digital.ghb.ba](https://digital.ghb.ba). They are used here for research, with thanks to the library. This is an independent project, not a library product.
 
 ## Ukratko
 
-Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija i stručnjak još nije provjerio rezultate. Ako čitate arebicu, prijavite greške kroz *Issues*.
+Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija. Bibliotekarka koja čita arebicu pregledala je 147 redova teksta s kojim se alat poredi. Stranice časopisa *Tarik*, *Misbah* i *Jenji Misbah* potječu iz digitalne zbirke Gazi Husrev-begove biblioteke u Sarajevu. Ako čitate arebicu, prijavite greške kroz *Issues*.
 
 ## Results
 
@@ -24,7 +30,9 @@ Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajev
 
 Read these with care:
 
-- An AI (Claude) typed the reference text. No expert has checked it yet.
+- An AI (Claude) typed the reference text. In December 2026 a librarian who reads Arebica reviewed 147 lines of it: these 91, the 8-line book cover, and 48 *Misbah* lines. She corrected one. The journal had printed *što* without the mark that makes the letter an *o*, and the text had copied that as *štv*. **Her review covers the typed answers, not the tool's own readings.**
+- On the 139 journal lines she reviewed, the tool gets 2.2% of letters and 10.7% of words wrong. For plain Bosnian alone it is 1.6% and 8.4%.
+- The text used for training, and the other 96 *Misbah* lines, have not been reviewed.
 - 54 of the 91 lines come from an issue whose other pages were used for training. Before any of that issue was used, the model got 3.5% of its plain Bosnian letters wrong. Now it gets 0.8% wrong.
 - A separate 8-line book cover gives 4.3% letters wrong and 26% words wrong.
 - One development column was used to pick settings and isn't counted above.
@@ -65,7 +73,9 @@ python3 web/build.py && python3 web/build_explainer.py
 
 ## Page scans
 
-The scans are **not** included, because they belong to libraries. `data/` holds only typed text and the position of each column.
+The scans are **not** included. `data/` holds only typed text and the position of each column.
+
+The MIT licence covers the code. It does not cover the journal text in `data/`. If you reuse that text, name the Gazi Husrev-beg Library as the source and ask the library about anything beyond research.
 
 ## Help wanted
 

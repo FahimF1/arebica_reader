@@ -70,7 +70,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px
 <div class="box"><h3>Does it translate?</h3><p>Not by itself. It changes the letters, so the result is still Bosnian. English needs a separate translator.</p></div>
 <div class="box"><h3>Can I trust the numbers?</h3><p>More than before. An AI typed the test answers. A librarian who reads Arebica then reviewed 147 lines of them and corrected one, where the journal itself had a printing error. She checked the answers, not the tool’s own readings. On the 139 journal lines she reviewed, the tool gets about 89 of every 100 words fully right. Also, 54 of the 91 test lines come from an issue the model saw other pages of. Before it had seen any of that issue, it got 3.5% of the plain Bosnian letters there wrong. It now gets 0.8% wrong. On 144 lines of Misbah from 1913, a journal it had never seen, it gets 2.3% of plain Bosnian letters wrong.</p></div>
 </div>
-<p class="note" style="margin-top:28px">The Tarik, Misbah and Jenji Misbah pages come from the digital collection of the Gazi Husrev-beg Library in Sarajevo, digital.ghb.ba. This is an independent research project.</p>
+<p class="note" style="margin-top:28px">The Tarik, Misbah and Jenji Misbah pages come from the digital collection of the <a href="https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml" style="color:inherit">Gazi Husrev-beg Library in Sarajevo</a>. This is an independent research project.</p>
 </main>
 <script type="text/plain" id="lex">da
 je
@@ -48735,7 +48735,7 @@ const S=[
 }],
 ['What is left',10,'A librarian who reads Arebica has reviewed 147 test lines. Next come prints from other publishers that it has never seen.',t=>{
   T('What is done, and what is left',960,190,F(64,1),INK,'center');
-  [['A librarian reviews the test lines','done: 147 lines, 1 corrected',1],['Try prints from other publishers','not done yet'],['Agree with the library on sharing its scans','not done yet']].forEach(([a,b,ok],i)=>al(at(t,.8+i*1.3),()=>{const y=290+i*180;R(330,y,1260,140,PAN,INK);R(370,y+40,60,60,ok?GRN:null,ok?GRN:RED,7);if(ok)T('✓',400,y+88,F(52,1),PAN,'center');T(a,480,y+72,F(50,1),INK);T(b,480,y+118,F(34),SOFT)}));
+  [['A librarian reviews the test lines','done: 147 lines, 1 corrected',1],['Try prints from other publishers','not done yet'],['Where the pages come from','Gazi Husrev-beg Library, Sarajevo: digital.ghb.ba',2]].forEach(([a,b,ok],i)=>al(at(t,.8+i*1.3),()=>{const y=290+i*180;R(330,y,1260,140,PAN,INK);if(ok===2){T('→',400,y+92,F(60,1),RED,'center')}else R(370,y+40,60,60,ok?GRN:null,ok?GRN:RED,7);if(ok===1)T('✓',400,y+88,F(52,1),PAN,'center');T(a,480,y+72,F(50,1),INK);T(b,480,y+118,F(34),SOFT)}));
 }]];
 let q=0;const ST=S.map(s=>{const a=q;q+=s[1];return a}),DUR=q;
 function draw(t){t=cl(t,0,DUR-.001);let i=S.length-1;while(ST[i]>t)i--;const u=t-ST[i],[n,d,c,f]=S[i];

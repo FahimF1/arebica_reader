@@ -11,7 +11,7 @@ Reads a photo of printed **Arebica** (Bosnian in Arabic letters, reformed spelli
 
 ## Source of the journals
 
-The *Tarik*, *Misbah* and *Jenji Misbah* pages come from the digital collection of the **Gazi Husrev-beg Library in Sarajevo** (Gazi Husrev-begova biblioteka u Sarajevu), [digital.ghb.ba](https://digital.ghb.ba). They are used here for research, with thanks to the library. This is an independent project, not a library product.
+The *Tarik*, *Misbah* and *Jenji Misbah* pages come from the digital collection of the **Gazi Husrev-beg Library in Sarajevo** (Gazi Husrev-begova biblioteka u Sarajevu), [digital.ghb.ba](https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml). To see the original pages, look under **Serijske publikacije** (serial publications), for example *Misbah → Misbah_1913-1914*. This is an independent research project, with thanks to the library.
 
 ## Ukratko
 
@@ -71,11 +71,11 @@ python3 web/build.py && python3 web/build_explainer.py
 
 `Arabic.traineddata` is `script/Arabic` from [tessdata_best](https://github.com/tesseract-ocr/tessdata_best).
 
-## Page scans
+## Data
 
-The scans are **not** included. `data/` holds only typed text and the position of each column.
+`data/` holds typed text from the journals and the position of each column. The original pages are on the library's site: [digital.ghb.ba](https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml).
 
-The MIT licence covers the code. It does not cover the journal text in `data/`. If you reuse that text, name the Gazi Husrev-beg Library as the source and ask the library about anything beyond research.
+The MIT licence covers the code. The journal text is shared for research, in line with the library's terms. Please name the Gazi Husrev-beg Library as the source.
 
 ## Help wanted
 

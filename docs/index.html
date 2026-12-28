@@ -48630,7 +48630,10 @@ function rule(s){ // no word-list match: decide i/j from the neighbours
     }else r+=ch}
   return r;
 }
+// Printers' slips: whole words only. Tarik (1909) left the mark off the last letter of što; a librarian caught it.
+const SLIPS={'شتو':'što'};
 function word(w){
+  if(Object.hasOwn(SLIPS,w))return{t:SLIPS[w],sure:true,alts:[]};
   const st=STEMS.find(([a])=>w.startsWith(a));
   if(st){const rest=w.slice(st[0].length);return{t:st[1]+(rest?rule(skeleton('ب'+rest)).slice(1):''),sure:true,alts:[]}}
   const s=skeleton(w);if(!s)return{t:w,sure:false,alts:[]};

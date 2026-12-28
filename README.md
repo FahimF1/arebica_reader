@@ -17,7 +17,7 @@ The *Tarik*, *Misbah* and *Jenji Misbah* pages come from the digital collection 
 
 ## Expert review
 
-Until December 2026, nobody who reads Arebica had checked the answers this tool is tested against, so its accuracy scores could not be trusted. A librarian who reads Arebica then went through all 147 test lines and sent back her corrections. She changed one: the journal had printed *što* without the mark that makes the letter an *o*, so it had been copied as *štv*.
+Until December 2026, nobody who reads Arebica had checked the answers this tool is tested against, so its accuracy scores could not be trusted. A librarian who reads Arebica then went through all 147 test lines and sent back her corrections. She changed one: the journal had printed *što* without the mark that makes the letter an *o*, so it had been copied as *štv*. The reader now writes *što* for that word. The typed line in `data/` keeps the letters as the journal printed them, because that is what the picture shows.
 
 Her review means the scores below rest on checked answers. She reviewed the typed answers, not the tool's own readings.
 

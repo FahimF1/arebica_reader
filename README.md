@@ -13,7 +13,7 @@ Reads a photo of printed **Arebica** (Bosnian in Arabic letters, reformed spelli
 
 ## Source of the journals
 
-The *Tarik*, *Misbah* and *Jenji Misbah* pages come from the digital collection of the **Gazi Husrev-beg Library in Sarajevo** (Gazi Husrev-begova biblioteka u Sarajevu), [digital.ghb.ba](https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml). To see the original pages, look under **Serijske publikacije** (serial publications), for example *Misbah → Misbah_1913-1914*. This is an independent research project, with thanks to the library.
+The *Tarik*, *Misbah*, *Jenji Misbah* and *Muallim* pages come from the digital collection of the **Gazi Husrev-beg Library in Sarajevo** (Gazi Husrev-begova biblioteka u Sarajevu), [digital.ghb.ba](https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml). To see the original pages, look under **Serijske publikacije** (serial publications), for example *Misbah → Misbah_1913-1914*. *Muallim* is under **Glasila Islamske zajednice**. This is an independent research project, with thanks to the library.
 
 ## Expert review
 
@@ -30,7 +30,7 @@ The aim is to use technology and AI to make society a better place, starting wit
 
 ## Ukratko
 
-Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija. Fatima Tinjak, viša bibliotekarka Gazi Husrev-begove biblioteke, pregledala je 147 redova teksta s kojim se alat poredi. Stranice časopisa *Tarik*, *Misbah* i *Jenji Misbah* potječu iz digitalne zbirke Gazi Husrev-begove biblioteke u Sarajevu. Ako čitate arebicu, prijavite greške kroz *Issues*.
+Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija. Fatima Tinjak, viša bibliotekarka Gazi Husrev-begove biblioteke, pregledala je 147 redova teksta s kojim se alat poredi. Stranice časopisa *Tarik*, *Misbah*, *Jenji Misbah* i *Muallim* potječu iz digitalne zbirke Gazi Husrev-begove biblioteke u Sarajevu. Ako čitate arebicu, prijavite greške kroz *Issues*.
 
 ## Results
 
@@ -53,6 +53,8 @@ Read these with care:
 - One development column was used to pick settings and isn't counted above.
 - **Unseen journal:** on 144 lines of *Misbah* (October and November 1913), read before any training on it, the model got 2.3% of plain Bosnian letters and 11.3% of plain Bosnian words wrong (2.6% and 12.3% with Arabic words). This is the fairest test so far. The answers were drafted from the model's own reading and then corrected against the pictures, which may flatter it. The model had seen 29 lines of the later *Jenji Misbah*.
 - One round of training on 96 of those lines did not lower the error on the other 48, so the model was not changed.
+- **Second unseen journal:** on 232 lines of *Muallim* (1910, 1911 and 1912), read before any training on it, the model got 1.8% of plain Bosnian letters and 8.7% of plain Bosnian words wrong (1.9% and 9.4% with Arabic words). Arabic names and terms alone: 27.7% of 47 words wrong. General Arabic Tesseract got 78.5% of all words wrong on the same lines. The answers were drafted the same way as for *Misbah* and have not been reviewed.
+- One round of training on 151 *Muallim* lines made no clear difference on the other 81, so the model was not changed.
 - Other printers, handwriting and the older spelling are untested.
 
 ## The code

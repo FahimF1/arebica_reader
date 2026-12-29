@@ -394,5 +394,104 @@
   ],
   "use": "test",
   "silent_alif": false
+ },
+ "u4l": {
+  "page": "muallim-1910-n1-2-p4",
+  "box": [
+   152,
+   440,
+   765,
+   2125
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "u5r": {
+  "page": "muallim-1910-n1-2-p5",
+  "box": [
+   850,
+   352,
+   1476,
+   2062
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "u5l": {
+  "page": "muallim-1910-n1-2-p5",
+  "box": [
+   212,
+   352,
+   826,
+   2125
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "v2r": {
+  "page": "muallim-1911-n1-p2",
+  "box": [
+   804,
+   372,
+   1422,
+   2075
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "v2l": {
+  "page": "muallim-1911-n1-p2",
+  "box": [
+   172,
+   372,
+   787,
+   1448
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "v3r": {
+  "page": "muallim-1911-n1-p3",
+  "box": [
+   842,
+   360,
+   1452,
+   2098
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "v3l": {
+  "page": "muallim-1911-n1-p3",
+  "box": [
+   208,
+   360,
+   818,
+   2105
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "w2r": {
+  "page": "muallim-1912-n1-p2",
+  "box": [
+   796,
+   288,
+   1398,
+   2002
+  ],
+  "use": "test",
+  "silent_alif": true
+ },
+ "w2l": {
+  "page": "muallim-1912-n1-p2",
+  "box": [
+   164,
+   288,
+   768,
+   2002
+  ],
+  "use": "test",
+  "silent_alif": true
  }
 }

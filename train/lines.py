@@ -26,6 +26,11 @@ def find_lines(im):
     step = 1 / freq[ok][np.argmax(wave[ok])]      # the beat that fits best
     smooth = gaussian_filter1d(rows, step * .16)
     tops, _ = find_peaks(smooth, distance=step * .65, height=smooth.max() * .1)
+    # a one-word line is faint: if a gap is wide enough to hide a line, look there again more gently
+    faint, _ = find_peaks(smooth, height=smooth.max() * .05)
+    extra = [y for a, b in zip(tops, tops[1:]) if b - a > step * 1.6
+             for y in faint if y - a > step * .75 and b - y > step * .75]
+    tops = sorted([*tops, *extra])
     return step, [(int(max(0, y - step * .62)), int(min(im.height, y + step * .6))) for y in tops]
 
 

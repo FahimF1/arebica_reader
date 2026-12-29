@@ -86,7 +86,10 @@ function findLines(c){ // printed lines repeat at an even distance: find it, the
   for(let y=0;y<h;y++){let a=0,b=0;for(let k=-R;k<=R;k++){const q=y+k;if(q<0||q>=h)continue;const v=Math.exp(-k*k/(2*sg*sg));a+=v*ink[q];b+=v}sm[y]=a/b}
   const max=Math.max(...sm),pk=[];for(let y=1;y<h-1;y++)if(sm[y]>max*.1&&sm[y]>=sm[y-1]&&sm[y]>sm[y+1])pk.push(y);
   const keep=[];for(const y of pk.sort((a,b)=>sm[b]-sm[a]))if(keep.every(q=>Math.abs(q-y)>=per*.65))keep.push(y);
-  return keep.sort((a,b)=>a-b).map(y=>[Math.max(0,Math.round(y-per*.62)),Math.min(h,Math.round(y+per*.6))]);
+  keep.sort((a,b)=>a-b); // a one-word line is faint: look again, more gently, in any gap wide enough to hide a line
+  for(let i=keep.length-1;i>0;i--){const a=keep[i-1],b=keep[i];if(b-a<=per*1.6)continue;let m=0;
+    for(let y=Math.ceil(a+per*.75);y<b-per*.75;y++)if(sm[y]>max*.05&&sm[y]>=sm[y-1]&&sm[y]>sm[y+1]&&(!m||sm[y]>sm[m]))m=y;if(m)keep.splice(i,0,m)}
+  return keep.map(y=>[Math.max(0,Math.round(y-per*.62)),Math.min(h,Math.round(y+per*.6))]);
 }
 function strip(c,[a,b],full=0){ // one line, 72 px tall, with the blank paper beside it cut away
   const h=b-a,w=c.width,d=c.getContext('2d').getImageData(0,a,w,h).data,g=new Uint8Array(w*h),hist=new Uint32Array(256);

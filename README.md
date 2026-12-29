@@ -9,7 +9,7 @@ Reads a photo of printed **Arebica** (Bosnian in Arabic letters, reformed spelli
 - `docs/index.html`: the reader
 - `docs/explainer.html`: an animated explanation, with charts and the code explained
 
-**Status: early test build.** A librarian who reads Arebica has reviewed 147 of the test answers. Please don't quote a reading without checking it.
+**Status: early test build.** Fatima Tinjak, senior librarian at the Gazi Husrev-beg Library, has reviewed 147 of the test answers. Please don't quote a reading without checking it.
 
 ## Source of the journals
 
@@ -17,9 +17,9 @@ The *Tarik*, *Misbah* and *Jenji Misbah* pages come from the digital collection 
 
 ## Expert review
 
-Until December 2026, nobody who reads Arebica had checked the answers this tool is tested against, so its accuracy scores could not be trusted. A librarian who reads Arebica then went through all 147 test lines and sent back her corrections. She changed one: the journal had printed *što* without the mark that makes the letter an *o*, so it had been copied as *štv*. The reader now writes *što* for that word. The typed line in `data/` keeps the letters as the journal printed them, because that is what the picture shows.
+Until December 2026, nobody who reads Arebica had checked the answers this tool is tested against, so its accuracy scores could not be trusted. **Fatima Tinjak**, senior librarian in the Department of Special Collections at the Gazi Husrev-beg Library in Sarajevo, then went through all 147 test lines and sent back her corrections. She changed one: the journal had printed *što* without the mark that makes the letter an *o*, so it had been copied as *štv*. The reader now writes *što* for that word. The typed line in `data/` keeps the letters as the journal printed them, because that is what the picture shows.
 
-Her review means the scores below rest on checked answers. She reviewed the typed answers, not the tool's own readings.
+Her review means the scores below rest on checked answers. She reviewed the typed answers, not the tool's own readings. Many thanks to her for her time and care.
 
 ## What comes next
 
@@ -30,7 +30,7 @@ The aim is to use technology and AI to make society a better place, starting wit
 
 ## Ukratko
 
-Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija. Bibliotekarka koja čita arebicu pregledala je 147 redova teksta s kojim se alat poredi. Stranice časopisa *Tarik*, *Misbah* i *Jenji Misbah* potječu iz digitalne zbirke Gazi Husrev-begove biblioteke u Sarajevu. Ako čitate arebicu, prijavite greške kroz *Issues*.
+Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija. Fatima Tinjak, viša bibliotekarka Gazi Husrev-begove biblioteke, pregledala je 147 redova teksta s kojim se alat poredi. Stranice časopisa *Tarik*, *Misbah* i *Jenji Misbah* potječu iz digitalne zbirke Gazi Husrev-begove biblioteke u Sarajevu. Ako čitate arebicu, prijavite greške kroz *Issues*.
 
 ## Results
 

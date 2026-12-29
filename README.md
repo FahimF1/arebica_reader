@@ -28,6 +28,12 @@ Her review means the scores below rest on checked answers. She reviewed the type
 
 The aim is to use technology and AI to make society a better place, starting with pages that few people can still read.
 
+## Thank you
+
+**Thank you, Ms. Fatima Tinjak.** She is a senior librarian at the Gazi Husrev-beg Library in Sarajevo. She gave her time to review 147 test lines, and she showed where to find *Muallim*, which became the tool's newest test.
+
+Hvala Vam, gospođo Tinjak.
+
 ## Ukratko
 
 Ovaj alat čita fotografiju štampane **arebice** (reformirani pravopis, Sarajevo, oko 1907–1914) i ispisuje tekst latinicom. Radi u pregledniku. Kad se stranica jednom otvori, internet više nije potreban. Ovo je rana probna verzija. Fatima Tinjak, viša bibliotekarka Gazi Husrev-begove biblioteke, pregledala je 147 redova teksta s kojim se alat poredi. Stranice časopisa *Tarik*, *Misbah*, *Jenji Misbah* i *Muallim* potječu iz digitalne zbirke Gazi Husrev-begove biblioteke u Sarajevu. Ako čitate arebicu, prijavite greške kroz *Issues*.

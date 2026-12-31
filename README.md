@@ -98,7 +98,18 @@ python3 web/build.py && python3 web/build_explainer.py
 
 `data/` holds typed text from the journals and the position of each column. The original pages are on the library's site: [digital.ghb.ba](https://digital.ghb.ba/ghb/fulltextSearchPage.xhtml).
 
-The MIT licence covers the code. The journal text is shared for research, in line with the library's terms. Please name the Gazi Husrev-beg Library as the source.
+The journal text is shared for research, in line with the library's terms. Please name the Gazi Husrev-beg Library as the source.
+
+## License and credit
+
+- **Code:** MIT. Keep the copyright notice in every copy.
+- **Model** (`model/arebica.traineddata`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Free for non-commercial use, with credit. Details are in [`model/LICENSE.md`](model/LICENSE.md).
+- **Commercial use of the model or of the reader page:** needs a separate license from Fahim Karim. Please [ask first](https://github.com/FahimF1/arebica_reader/issues).
+- **Other people's work** keeps its own license. See [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+If you publish something you read with this tool, please credit it:
+
+> Read with the Arebica reader by Fahim Karim, github.com/FahimF1/arebica_reader
 
 ## Help wanted
 
